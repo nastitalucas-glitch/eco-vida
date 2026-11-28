@@ -1,0 +1,350 @@
+```html
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECO VIDA | Cuidar la Tierra es proteger la vida</title>
+  <meta name="description" content="Plataforma ambiental interactiva dedicada al cuidado del medio ambiente, soluciones contra los basureros a cielo abierto y acción ciudadana." />
+
+  <!-- Tipografía Google Fonts: Inter y Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Configuración de colores azules mates y tranquilos -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            eco: {
+              marine: '#1F3546',      // Azul marino profundo mate
+              petrol: '#2A485E',      // Azul petróleo tranquilo
+              royal: '#346382',       // Azul rey mate suave
+              electric: '#3D6F8E',    // Azul acero/eléctrico mate sin neón
+              sky: '#5C8FB0',         // Azul cielo tranquilo
+              turquoise: '#4E8296',   // Azul turquesa mate suave
+              mist: '#DCE8F0',        // Fondo principal azul pastel mate
+              breeze: '#CFE0EC',      // Fondo secundario azul brisa mate
+              smoke: '#E6EFF5',       // Superficie azul humo mate
+              card: '#EBF3F8',        // Tarjeta azul claro mate (no blanco brillante)
+              softwhite: '#F2F7FA',   // Azul hielo muy suave para chips/campos
+              border: '#B8CEE0',      // Borde mate azulado
+              forest: '#2F6B56',      // Verde bosque mate
+              nature: '#4B856F',      // Verde naturaleza mate
+              ink: '#182A38',         // Texto principal oscuro azulado
+              muted: '#466073',       // Texto secundario sereno
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #DCE8F0;
+      color: #182A38;
+      overflow-x: hidden;
+    }
+
+    /* Barra de navegación azul mate translúcida */
+    .matte-nav {
+      background: rgba(220, 232, 240, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid #B8CEE0;
+    }
+
+    /* Tarjetas en azul claro mate sin brillo artificial */
+    .matte-card {
+      background-color: #EBF3F8;
+      border: 1px solid #B8CEE0;
+      box-shadow: 0 6px 20px -6px rgba(31, 53, 70, 0.08);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .matte-card:hover {
+      border-color: #7FA5C2;
+      box-shadow: 0 12px 26px -8px rgba(31, 53, 70, 0.13);
+    }
+
+    /* Tarjeta oscura mate sobre fondo marino */
+    .matte-card-dark {
+      background: rgba(31, 53, 70, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(184, 206, 224, 0.28);
+      box-shadow: 0 8px 24px -6px rgba(15, 29, 40, 0.35);
+    }
+
+    /* Degradado azul envolvente mate para el Hero */
+    .hero-matte-bg {
+      background: linear-gradient(160deg, #1F3546 0%, #2A485E 55%, #346382 100%);
+    }
+
+    /* Scrollbar azul mate */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #CFE0EC;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #7FA5C2;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3D6F8E;
+    }
+
+    /* Estilos para arrastrar y soltar */
+    .drag-item {
+      cursor: grab;
+      user-select: none;
+      touch-action: manipulation;
+    }
+    .drag-item:active {
+      cursor: grabbing;
+    }
+    .drop-zone.drag-over {
+      border-color: #346382 !important;
+      background-color: #C4D9E8 !important;
+      transform: scale(1.01);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-eco-breeze selection:text-eco-marine">
+
+  <!-- NOTIFICACIÓN FLOTANTE (TOAST) EN LUGAR DE ALERT() -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. BARRA DE NAVEGACIÓN RESPONSIVA                                     -->
+  <!-- ===================================================================== -->
+  <header class="fixed top-0 inset-x-0 z-40 matte-nav transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logotipo ECO VIDA -->
+        <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+          <div class="relative w-11 h-11 rounded-2xl bg-eco-marine flex items-center justify-center shadow-sm group-hover:bg-eco-royal transition-colors">
+            <!-- SVG Personalizado: Globo Terráqueo + Hoja en azul mate y verde naturaleza -->
+            <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="18" cy="18" r="13" stroke="#9EC0D6" stroke-width="2.2"/>
+              <path d="M5.5 18H30.5" stroke="#9EC0D6" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.75"/>
+              <path d="M18 5C21.5 9 23.2 13.5 23.2 18C23.2 22.5 21.5 27 18 31" stroke="#9EC0D6" stroke-width="1.5" stroke-opacity="0.75"/>
+              <path d="M18 5C14.5 9 12.8 13.5 12.8 18C12.8 22.5 14.5 27 18 31" stroke="#9EC0D6" stroke-width="1.5" stroke-opacity="0.75"/>
+              <path d="M17.5 22.5C17.5 16.5 21.5 12 27.5 12C27.5 18 23.5 22.5 17.5 22.5Z" fill="#5E9A82" stroke="#1F3546" stroke-width="1"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-display font-extrabold text-xl tracking-tight text-eco-marine block leading-none">
+              ECO <span class="text-eco-royal">VIDA</span>
+            </span>
+            <span class="text-[11px] text-eco-muted font-medium tracking-wide hidden sm:block">
+              Cuidar la Tierra es proteger la vida
+            </span>
+          </div>
+        </a>
+
+        <!-- Menú Desktop -->
+        <nav class="hidden lg:flex items-center gap-1 xl:gap-2">
+          <a href="#inicio" class="px-3 py-2 rounded-xl text-sm font-medium text-eco-muted hover:text-eco-marine hover:bg-eco-breeze/80 transition">Inicio</a>
+          <a href="#problematica" class="px-3 py-2 rounded-xl text-sm font-medium text-eco-muted hover:text-eco-marine hover:bg-eco-breeze/80 transition">Problemática</a>
+          <a href="#soluciones" class="px-3 py-2 rounded-xl text-sm font-medium text-eco-muted hover:text-eco-marine hover:bg-eco-breeze/80 transition">Soluciones</a>
+          <a href="#ecoactivate" class="px-3 py-2 rounded-xl text-sm font-medium text-eco-muted hover:text-eco-marine hover:bg-eco-breeze/80 transition">EcoActívate</a>
+          <a href="#retos" class="px-3 py-2 rounded-xl text-sm font-medium text-eco-muted hover:text-eco-marine hover:bg-eco-breeze/80 transition">Retos</a>
+          <a href="#comunidad" class="px-3 py-2 rounded-xl text-sm font-medium text-eco-muted hover:text-eco-marine hover:bg-eco-breeze/80 transition">Comunidad</a>
+          <a href="#equipo" class="px-3 py-2 rounded-xl text-sm font-medium text-eco-muted hover:text-eco-marine hover:bg-eco-breeze/80 transition">Equipo</a>
+          <a href="#contacto" class="ml-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-eco-royal text-white hover:bg-eco-marine transition">
+            Contacto
+          </a>
+        </nav>
+
+        <!-- Botón Menú Móvil -->
+        <button id="mobile-menu-btn" aria-label="Abrir menú" class="lg:hidden p-2.5 rounded-xl bg-eco-card border border-eco-border text-eco-marine hover:bg-eco-breeze transition">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú Desplegable Móvil -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-eco-smoke border-b border-eco-border px-4 pt-2 pb-6 space-y-1 shadow-lg">
+      <a href="#inicio" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-eco-ink hover:bg-eco-breeze hover:text-eco-royal">Inicio</a>
+      <a href="#problematica" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-eco-ink hover:bg-eco-breeze hover:text-eco-royal">Problemática Ambiental</a>
+      <a href="#soluciones" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-eco-ink hover:bg-eco-breeze hover:text-eco-royal">Ideas que Transforman</a>
+      <a href="#ecoactivate" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-eco-ink hover:bg-eco-breeze hover:text-eco-royal">EcoActívate (Juegos)</a>
+      <a href="#retos" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-eco-ink hover:bg-eco-breeze hover:text-eco-royal">Acepta el Reto</a>
+      <a href="#comunidad" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-eco-ink hover:bg-eco-breeze hover:text-eco-royal">Comunidad ECO VIDA</a>
+      <a href="#equipo" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-eco-ink hover:bg-eco-breeze hover:text-eco-royal">Nuestro Equipo</a>
+      <a href="#contacto" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold bg-eco-royal text-white text-center mt-2">Contacto</a>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. PORTADA (HERO) + INTRODUCCIÓN + DATOS VERIFICABLES                 -->
+  <!-- ===================================================================== -->
+  <section id="inicio" class="relative pt-28 pb-20 lg:pt-36 lg:pb-24 hero-matte-bg text-white overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Columna de Texto -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-slate-300/25 text-slate-100 text-xs sm:text-sm font-medium">
+            <span class="w-2 h-2 rounded-full bg-emerald-300"></span>
+            <span>Iniciativa Ambiental · Conciencia, Naturaleza y Acción Ciudadana</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.12]">
+            <span class="text-white block">ECO VIDA</span>
+            <span class="text-sky-200 block mt-2 font-bold">“Cuidar la Tierra es proteger la vida”</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-200 font-normal italic border-l-4 border-emerald-400/80 pl-4 text-left max-w-2xl mx-auto lg:mx-0">
+            “No heredamos la Tierra de nuestros ancestros; la tomamos prestada de las futuras generaciones. Cada residuo que evitamos y cada espacio que recuperamos devuelve aliento al planeta.”
+          </p>
+
+          <p class="text-slate-200/90 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            <strong class="text-white">ECO VIDA</strong> es una plataforma de educación ambiental y participación ciudadana creada para visibilizar el impacto de los <strong class="text-white">basureros a cielo abierto</strong> y transformar la conciencia en soluciones prácticas, serenas y comunitarias.
+          </p>
+
+          <!-- Botones Principales Funcionales con acabado mate -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#problematica" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-eco-electric hover:bg-eco-sky text-white font-semibold text-base transition flex items-center justify-center gap-2.5 shadow-sm">
+              <i data-lucide="compass" class="w-5 h-5"></i>
+              <span>Conoce nuestro proyecto</span>
+            </a>
+            <a href="#retos" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-slate-300/30 text-white font-semibold text-base transition flex items-center justify-center gap-2.5">
+              <i data-lucide="sprout" class="w-5 h-5 text-emerald-300"></i>
+              <span>Únete al cambio</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Columna Visual (Fotografía de Naturaleza + Tarjeta Flotante Mate) -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative rounded-3xl overflow-hidden border border-slate-300/25 shadow-xl group">
+            <img 
+              src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1000&q=80" 
+              onerror="this.onerror=null;this.src='https://placehold.co/800x900/2A485E/DCE8F0?text=ECO+VIDA+Naturaleza';"
+              alt="Bosque frondoso iluminado por el sol representando la vida natural" 
+              class="w-full h-[380px] sm:h-[460px] object-cover group-hover:scale-103 transition duration-700"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-eco-marine/85 via-eco-marine/25 to-transparent"></div>
+
+            <!-- Overlay informativo dentro de la imagen -->
+            <div class="absolute bottom-5 left-5 right-5 matte-card-dark rounded-2xl p-4 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-eco-forest/50 border border-emerald-300/40 flex items-center justify-center text-emerald-200 shrink-0">
+                  <i data-lucide="globe-2" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <p class="text-xs text-sky-200 font-semibold uppercase tracking-wider">Misión Activa</p>
+                  <p class="text-sm font-bold text-white">Cero Basureros a Cielo Abierto</p>
+                </div>
+              </div>
+              <a href="#ecoactivate" class="px-3.5 py-2 rounded-xl bg-eco-mist text-eco-marine font-bold text-xs hover:bg-white transition shrink-0">
+                Explorar →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL DE ESTADÍSTICAS AMBIENTALES VERIFICABLES SOBRE AZUL MATE -->
+  <section class="py-16 bg-eco-mist border-b border-eco-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-2">
+        <div>
+          <span class="text-eco-royal font-semibold text-xs uppercase tracking-widest">Panorama Global Verificado</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-eco-marine mt-1">La realidad de los residuos en cifras</h2>
+        </div>
+        <p class="text-xs text-eco-muted">
+          Fuentes oficiales: Banco Mundial (<em>What a Waste 2.0</em>) y Programa de las Naciones Unidas para el Medio Ambiente (PNUMA / UNEP).
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Dato 1 -->
+        <div class="matte-card rounded-2xl p-6">
+          <div class="w-11 h-11 rounded-xl bg-eco-breeze text-eco-royal flex items-center justify-center mb-4 border border-eco-border">
+            <i data-lucide="trash-2" class="w-6 h-6"></i>
+          </div>
+          <div class="font-display font-extrabold text-3xl text-eco-marine">2,010+ <span class="text-lg font-bold text-eco-royal">Millones</span></div>
+          <p class="text-sm text-eco-muted mt-2 leading-relaxed">
+            De toneladas de residuos sólidos municipales se generan cada año en las ciudades del mundo.
+          </p>
+          <span class="inline-block mt-3 text-[11px] font-medium text-eco-royal bg-eco-breeze px-2.5 py-1 rounded-lg">Fuente: Banco Mundial</span>
+        </div>
+
+        <!-- Dato 2 -->
+        <div class="matte-card rounded-2xl p-6">
+          <div class="w-11 h-11 rounded-xl bg-amber-100/80 text-amber-800 flex items-center justify-center mb-4 border border-amber-300/70">
+            <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+          </div>
+          <div class="font-display font-extrabold text-3xl text-eco-marine">Al menos <span class="text-amber-800">33%</span></div>
+          <p class="text-sm text-eco-muted mt-2 leading-relaxed">
+            De esos residuos no se gestionan de forma ambientalmente segura y terminan en basureros a cielo abierto o quemas.
+          </p>
+          <span class="inline-block mt-3 text-[11px] font-medium text-eco-royal bg-eco-breeze px-2.5 py-1 rounded-lg">Fuente: Banco Mundial</span>
+        </div>
+
+        <!-- Dato 3 -->
+        <div class="matte-card rounded-2xl p-6">
+          <div class="w-11 h-11 rounded-xl bg-eco-breeze text-eco-electric flex items-center justify-center mb-4 border border-eco-border">
+            <i data-lucide="waves" class="w-6 h-6"></i>
+          </div>
+          <div class="font-display font-extrabold text-3xl text-eco-marine">11 <span class="text-lg font-bold text-eco-electric">Millones</span></div>
+          <p class="text-sm text-eco-muted mt-2 leading-relaxed">
+            De toneladas de desechos plásticos ingresan anualmente a los ecosistemas acuáticos y océanos.
+          </p>
+          <span class="inline-block mt-3 text-[11px] font-medium text-eco-royal bg-eco-breeze px-2.5 py-1 rounded-lg">Fuente: PNUMA (UNEP)</span>
+        </div>
+
+        <!-- Dato 4 -->
+        <div class="matte-card rounded-2xl p-6">
+          <div class="w-11 h-11 rounded-xl bg-emerald-100/80 text-eco-forest flex items-center justify-center mb-4 border border-emerald-300/70">
+            <i data-lucide="sprout" class="w-6 h-6"></i>
+          </div>
+          <div class="font-display font-extrabold text-3xl text-eco-marine">~44% <span class="text-lg font-bold text-eco-forest">Orgánicos</span></div>
+          <p class="text-sm text-eco-muted mt-2 leading-relaxed">
+            De la basura global son restos de alimentos y materia verde aprovechable mediante compostaje en lugar de contaminar.
+          </p>
+          <span class="inline-block mt-3 text-[11px] font-medium text-eco-forest bg-emerald-100/80 px-2.5 py-1 rounded-lg">Fuente: Banco Mundial</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. PROBLEMÁTICA AMBIENTAL: BASUREROS A CIELO ABIERTO                  -->
+  <!-- ===================================================================== -->
+  <section id="problematica" class="py-20 lg:py-28 bg-eco-breeze">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Encabezado de Sección -->
+      <div class="max-w-3xl mx-auto text-center mb-14">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-eco-card border border-eco-border text-eco-royal text-xs font-bold uppercase tracking-wider">
+          <i data-lucide="search-alert" class="w-4 h-4"></i> Diagnóstico Ambiental
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-eco-marine mt-4">
+          La crisis silenciosa de los <span class="text-eco-royal">Basureros a Cielo Abierto</span>
+        </h2>
+        <p class="text-eco-muted mt-4 text-base sm:text-lg leading-relaxed">
+          Comprender qué ocurre cuando los residuos se abandonan sin control es el primer paso para transformar nuestras comunidades.
+        </p>
+      </div>
+
+      <!-- Bloque Introductorio: ¿Qué son y cómo se originan? +
